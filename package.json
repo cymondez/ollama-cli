@@ -1,17 +1,16 @@
 {
   "name": "@developers-homelab/ollama-cli",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Multi-instance Ollama CLI powered by the Ollama REST API.",
   "type": "module",
   "bin": {
-    "ollama-cli": "./bin/ollama-cli.js"
+    "ollama-cli": "bin/ollama-cli.js"
   },
   "files": [
     "bin",
     "dist",
-    "src",
     "README.md",
-    "design"
+    "docs/readme"
   ],
   "scripts": {
     "prebuild": "node -e \"const fs=require('node:fs'); fs.rmSync('dist',{recursive:true,force:true});\"",

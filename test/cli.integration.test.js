@@ -1236,7 +1236,7 @@ test('create reads Modelfile and maps supported instructions to create API', asy
 test('root version prints ollama-cli package version and instance version calls server', async () => {
   const rootVersion = await runCli(['version']);
   assert.equal(rootVersion.code, 0, rootVersion.stderr);
-  assert.equal(rootVersion.stdout.trim(), '0.1.0');
+  assert.equal(rootVersion.stdout.trim(), '1.0.0');
 
   const rootVersionJsonFlag = await runCli(['version', '--json']);
   assert.equal(rootVersionJsonFlag.code, 1);
