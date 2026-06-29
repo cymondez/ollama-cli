@@ -123,7 +123,8 @@ ollama-cli cloud ls --json
 ### 3.3 Config 管理語法
 
 ```bash
-ollama-cli config add <name> <url>
+ollama-cli config add <name> --url <url>
+ollama-cli config modify <name> --url <url>
 ollama-cli config list
 ollama-cli config remove <name>
 ```
@@ -131,6 +132,7 @@ ollama-cli config remove <name>
 也可支援 alias：
 
 ```bash
+ollama-cli config m <name> --url <url>
 ollama-cli config ls
 ollama-cli config rm <name>
 ```
@@ -238,7 +240,7 @@ if (
 
 ```bash
 ollama-cli config list
-ollama-cli config add localhost http://localhost:11434
+ollama-cli config add localhost --url http://localhost:11434
 ollama-cli --help
 ollama-cli ps --help
 ```
@@ -361,16 +363,16 @@ ollama-cli --instance localhost ps
 
 ## 8. Config command 規格
 
-### 8.1 新增或更新 instance
+### 8.1 新增 instance
 
 ```bash
-ollama-cli config add <name> <url>
+ollama-cli config add <name> --url <url>
 ```
 
 範例：
 
 ```bash
-ollama-cli config add localhost http://localhost:11434
+ollama-cli config add localhost --url http://localhost:11434
 ```
 
 行為：
@@ -378,9 +380,28 @@ ollama-cli config add localhost http://localhost:11434
 * 驗證 `<name>` 是否符合 instance alias 命名規則。
 * 驗證 `<name>` 是否不是 reserved name。
 * 若 instance 不存在，新增。
-* 若 instance 已存在，更新 URL。
+* 若 instance 已存在，回傳衝突錯誤，不得覆寫。
 
-### 8.2 列出 instance
+### 8.2 修改 instance
+
+```bash
+ollama-cli config modify <name> --url <url>
+```
+
+alias：
+
+```bash
+ollama-cli config m <name> --url <url>
+```
+
+行為：
+
+* 驗證 `<name>` 是否符合 instance alias 命名規則。
+* 驗證 `<name>` 是否不是 reserved name。
+* 若 instance 存在，更新 URL。
+* 若 instance 不存在，回傳錯誤。
+
+### 8.3 列出 instance
 
 ```bash
 ollama-cli config list
@@ -399,7 +420,7 @@ localhost    http://localhost:11434
 cloud        https://ollama.example.com
 ```
 
-### 8.3 移除 instance
+### 8.4 移除 instance
 
 ```bash
 ollama-cli config remove <name>
@@ -461,7 +482,7 @@ const RESERVED_INSTANCE_NAMES = new Set([
 若使用者執行：
 
 ```bash
-ollama-cli config add ps http://localhost:11434
+ollama-cli config add ps --url http://localhost:11434
 ```
 
 應回傳錯誤：
@@ -605,7 +626,8 @@ Usage: ollama-cli config [command]
 Manage Ollama instances
 
 Commands:
-  add       Add or update an Ollama instance
+  add       Add an Ollama instance
+  modify    Modify an Ollama instance
   list      List configured Ollama instances
   remove    Remove an Ollama instance
 ```
@@ -677,7 +699,7 @@ Usage: ollama-cli <instance> <command>
 輸入：
 
 ```bash
-ollama-cli config add -cloud http://localhost:11434
+ollama-cli config add -cloud --url http://localhost:11434
 ```
 
 預期錯誤：
@@ -691,7 +713,7 @@ invalid instance name: -cloud
 輸入：
 
 ```bash
-ollama-cli config add config http://localhost:11434
+ollama-cli config add config --url http://localhost:11434
 ```
 
 預期錯誤：
@@ -854,17 +876,41 @@ Use "ollama-cli config list" to show configured instances.
 
   configCmd
     .command('add')
-    .description('Add or update an Ollama instance')
+    .description('Add an Ollama instance')
     .argument('<name>', 'Instance alias')
-    .argument('<url>', 'Ollama base URL')
+    .option('--url <url>', 'Ollama base URL')
     .action((name, url) => {
       validateInstanceName(name);
 
       const latestConfig = loadConfig();
+      if (latestConfig.instances[name]) {
+        throw new Error(`instance '${name}' already exists`);
+      }
+
       latestConfig.instances[name] = { url };
       saveConfig(latestConfig);
 
       console.log(`Added instance '${name}' -> ${url}`);
+    });
+
+  configCmd
+    .command('modify')
+    .alias('m')
+    .description('Modify an Ollama instance')
+    .argument('<name>', 'Instance alias')
+    .option('--url <url>', 'Ollama base URL')
+    .action((name, url) => {
+      validateInstanceName(name);
+
+      const latestConfig = loadConfig();
+      if (!latestConfig.instances[name]) {
+        throw new Error(`instance '${name}' does not exist`);
+      }
+
+      latestConfig.instances[name] = { url };
+      saveConfig(latestConfig);
+
+      console.log(`Modified instance '${name}' -> ${url}`);
     });
 
   configCmd
@@ -1031,7 +1077,7 @@ ollama-cli config list
 輸入：
 
 ```bash
-ollama-cli config add ps http://localhost:11434
+ollama-cli config add ps --url http://localhost:11434
 ```
 
 預期錯誤：

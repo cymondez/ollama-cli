@@ -1,0 +1,60 @@
+{
+  "title": "Implement ollama-cli from design",
+  "slug": "implement-ollama-cli-from-design",
+  "created_at": "2026-06-28T11:14:46+00:00",
+  "status": "completed",
+  "approval": {
+    "required": true,
+    "granted": true,
+    "notes": "Escalated approval was used for npm install and Node/NPM verification commands."
+  },
+  "packets": [
+    {
+      "id": "P1-discovery",
+      "status": "completed"
+    },
+    {
+      "id": "P2-scaffold",
+      "status": "completed"
+    },
+    {
+      "id": "P3-cli-config",
+      "status": "completed"
+    },
+    {
+      "id": "P4-service-commands",
+      "status": "completed"
+    },
+    {
+      "id": "P5-tests",
+      "status": "completed"
+    },
+    {
+      "id": "P6-integration",
+      "status": "completed"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "npm install",
+        "status": "passed"
+      },
+      {
+        "name": "npm test",
+        "status": "passed",
+        "summary": "20 tests passed"
+      },
+      {
+        "name": "CLI help smoke",
+        "status": "passed"
+      },
+      {
+        "name": "npm pack --dry-run",
+        "status": "passed",
+        "summary": "16 files in package dry-run"
+      }
+    ]
+  }
+}

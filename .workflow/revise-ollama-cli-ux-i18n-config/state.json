@@ -1,0 +1,58 @@
+{
+  "title": "Revise ollama-cli ux i18n config",
+  "slug": "revise-ollama-cli-ux-i18n-config",
+  "created_at": "2026-06-28T11:45:34+00:00",
+  "status": "completed",
+  "approval": {
+    "required": false,
+    "granted": true,
+    "notes": "No external install or destructive operation expected."
+  },
+  "packets": [
+    {
+      "id": "P1-design",
+      "status": "completed"
+    },
+    {
+      "id": "P2-i18n",
+      "status": "completed"
+    },
+    {
+      "id": "P3-config-ux",
+      "status": "completed"
+    },
+    {
+      "id": "P4-list-output",
+      "status": "completed"
+    },
+    {
+      "id": "P5-tests",
+      "status": "completed"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "npm install",
+        "status": "passed",
+        "summary": "Installed TypeScript dev dependencies."
+      },
+      {
+        "name": "npm test",
+        "status": "passed",
+        "summary": "25 tests passed."
+      },
+      {
+        "name": "localized help smoke",
+        "status": "passed",
+        "summary": "zh-TW config add help localized."
+      },
+      {
+        "name": "npm pack --dry-run",
+        "status": "passed",
+        "summary": "Build runs through prepack and package contents include dist and src."
+      }
+    ]
+  }
+}
